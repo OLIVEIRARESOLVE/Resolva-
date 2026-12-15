@@ -1,94 +1,267 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RESOLVA — Seu próximo passo começa aqui</title>
+<title>RESOLVA | Assistente IA</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#080d18;color:#fff;font-family:Arial,sans-serif}
-header{padding:24px 8%;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:25px;font-weight:900;letter-spacing:3px;color:#65e6c2}
-.tag{color:#9ba8bc;font-size:13px}
-main{max-width:850px;margin:65px auto;padding:25px}
-h1{font-size:clamp(38px,7vw,65px);line-height:1.05;margin:15px 0}
-h1 span{color:#65e6c2}
-p{color:#aab5c7;line-height:1.7}
-.card{background:#111a2b;border:1px solid #26344b;border-radius:18px;padding:28px;margin-top:35px}
-label{display:block;margin:20px 0 9px;font-weight:bold}
-input,select{width:100%;padding:15px;border-radius:9px;border:1px solid #34445e;background:#0b1322;color:white;font-size:16px}
-button{width:100%;padding:16px;margin-top:25px;background:#65e6c2;color:#07131b;border:0;border-radius:9px;font-size:17px;font-weight:bold;cursor:pointer}
-#resultado{display:none;margin-top:25px;padding:22px;background:#0b1322;border-radius:12px}
-footer{text-align:center;color:#64748b;padding:30px;font-size:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#080d18;color:white;min-height:100vh}
+header{padding:23px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #202b3a}
+.logo{font-size:25px;font-weight:900;letter-spacing:3px;color:#61e6b0}
+.header-text{font-size:12px;color:#aab5c5}
+main{max-width:760px;margin:auto;padding:55px 20px}
+.intro{text-align:center;margin-bottom:35px}
+.intro small{color:#61e6b0;letter-spacing:3px}
+h1{font-size:clamp(30px,6vw,45px);margin:18px 0}
+.intro p{color:#aab5c5;line-height:1.7}
+.assistant{background:#111b2b;border:1px solid #29384d;border-radius:20px;padding:25px}
+.status{text-align:center;color:#61e6b0;font-size:13px;margin-bottom:20px}
+.orb{width:105px;height:105px;border-radius:50%;margin:15px auto 25px;background:radial-gradient(circle at 35% 30%,#a0ffe0,#287c68 45%,#102c32 75%);box-shadow:0 0 45px #39b99344;display:flex;align-items:center;justify-content:center}
+.orb span{font-size:38px}
+.orb.listening{animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 65px #61e6b0aa;transform:scale(1.06)}}
+.voice-select{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:22px;color:#aab5c5;font-size:13px}
+select,input{background:#091321;color:white;border:1px solid #35445a;padding:12px;border-radius:8px;max-width:100%}
+.voice-select select{max-width:190px}
+.messages{min-height:150px;max-height:330px;overflow-y:auto;background:#091321;border-radius:12px;padding:15px;margin-bottom:18px}
+.message{padding:12px 14px;border-radius:12px;margin-bottom:12px;line-height:1.55;font-size:14px;max-width:90%}
+.bot{background:#19352f;color:#e4fff3}
+.user{background:#24334b;margin-left:auto;color:white}
+.controls{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+button{border:0;border-radius:10px;padding:14px 20px;font-weight:bold;cursor:pointer}
+.mic{background:#61e6b0;color:#07150f}
+.secondary{background:#25354b;color:white}
+button:disabled{opacity:.5;cursor:not-allowed}
+.input-row{display:flex;gap:9px;margin-top:18px}
+.input-row input{flex:1;min-width:0}
+.input-row button{background:#61e6b0;color:#07150f}
+.hint{text-align:center;color:#8290a4;font-size:12px;margin-top:17px;line-height:1.6}
+.plan{display:none;margin-top:20px;background:#10251f;border:1px solid #39765e;border-radius:12px;padding:20px;line-height:1.7}
+.plan h2{color:#61e6b0;margin-bottom:12px}
+.plan p{margin:9px 0;color:#d2e4dc}
+footer{text-align:center;color:#657286;font-size:12px;padding:30px}
+@media(max-width:500px){header{padding:18px}.header-text{font-size:10px}main{padding:35px 14px}.assistant{padding:17px}.input-row{flex-wrap:wrap}.input-row input{width:100%}}
 </style>
 </head>
 <body>
 <header>
 <div class="logo">RESOLVA.</div>
-<div class="tag">INTELIGÊNCIA PARA SUA EVOLUÇÃO</div>
+<div class="header-text">INTELIGÊNCIA PARA SUA EVOLUÇÃO</div>
 </header>
+
 <main>
-<p>SEU FUTURO NÃO PRECISA SER UM CHUTE.</p>
-<h1>Descubra seu próximo <span>passo.</span></h1>
-<p>Conte um pouco sobre você. O RESOLVA vai ajudar a organizar suas ideias e construir um caminho para alcançar seus objetivos financeiros.</p>
-
-<div class="card">
-<h2>Vamos começar?</h2>
-<p>Responda algumas perguntas para conhecer seu ponto de partida.</p>
-
-<form id="formulario">
-<label>Como podemos te chamar?</label>
-<input id="nome" placeholder="Seu nome" required>
-
-<label>Qual sua idade?</label>
-<input id="idade" type="number" min="13" max="100" placeholder="Sua idade" required>
-
-<label>Como está sua experiência com renda digital?</label>
-<select id="experiencia">
-<option>Estou começando do zero</option>
-<option>Já conheço um pouco</option>
-<option>Já trabalho com marketing digital</option>
-</select>
-
-<label>Qual seu principal objetivo?</label>
-<select id="objetivo">
-<option>Conseguir minha primeira renda online</option>
-<option>Aumentar minha renda atual</option>
-<option>Construir um negócio digital</option>
-<option>Encontrar novas oportunidades</option>
-</select>
-
-<label>Quanto tempo você tem disponível por dia?</label>
-<select id="tempo">
-<option>1 hora</option>
-<option>2 a 3 horas</option>
-<option>4 a 5 horas</option>
-<option>Mais de 5 horas</option>
-</select>
-
-<button type="submit">CONSTRUIR MEU CAMINHO →</button>
-</form>
-
-<div id="resultado">
-<h2 id="titulo"></h2>
-<p id="mensagem"></p>
-<p><strong>Seu próximo passo:</strong> comece identificando uma habilidade que você pode desenvolver e transformar em serviço ou produto.</p>
+<div class="intro">
+<small>SEU PRÓXIMO PASSO COMEÇA AQUI</small>
+<h1>Vamos conversar?</h1>
+<p>Não precisa saber por onde começar. Fale comigo, conte seus objetivos e vamos descobrir juntos um caminho para você.</p>
 </div>
+
+<div class="assistant">
+<div class="status" id="status">ASSISTENTE PRONTO PARA CONVERSAR</div>
+<div class="orb" id="orb"><span>✦</span></div>
+
+<div class="voice-select">
+<label for="voices">Escolha uma voz:</label>
+<select id="voices"><option value="">Voz padrão</option></select>
+</div>
+
+<div class="messages" id="messages" aria-live="polite">
+<div class="message bot">Olá! Eu sou o RESOLVA. Quero conhecer você e ajudar a encontrar um caminho que faça sentido para seus objetivos. Podemos começar? Qual é o seu principal objetivo hoje?</div>
+</div>
+
+<div class="controls">
+<button class="mic" id="mic" onclick="listen()">🎙 FALAR COM RESOLVA</button>
+<button class="secondary" onclick="repeatLast()">🔊 Ouvir novamente</button>
+</div>
+
+<div class="input-row">
+<input id="answer" type="text" placeholder="Ou escreva sua resposta..." onkeydown="if(event.key==='Enter')sendText()">
+<button onclick="sendText()">Enviar</button>
+</div>
+
+<div class="hint">Você pode falar ou escrever. Não tenha pressa: estou aqui para ouvir você.</div>
+
+<div class="plan" id="plan"></div>
 </div>
 </main>
-<footer>RESOLVA © 2026 — Um passo de cada vez.</footer>
+
+<footer>RESOLVA © 2026 — Seu próximo passo começa aqui.</footer>
 
 <script>
-document.getElementById("formulario").addEventListener("submit",function(e){
-e.preventDefault();
-const nome=document.getElementById("nome").value;
-const experiencia=document.getElementById("experiencia").value;
-const objetivo=document.getElementById("objetivo").value;
-const tempo=document.getElementById("tempo").value;
-document.getElementById("titulo").textContent="Vamos começar, "+nome+"!";
-document.getElementById("mensagem").textContent="Você informou que: "+experiencia+". Seu objetivo é "+objetivo.toLowerCase()+" e você tem "+tempo+" por dia. Este é um primeiro direcionamento demonstrativo. O próximo passo será desenvolver um plano personalizado.";
-document.getElementById("resultado").style.display="block";
-});
+const messages=document.getElementById('messages');
+const statusText=document.getElementById('status');
+const orb=document.getElementById('orb');
+const mic=document.getElementById('mic');
+const answer=document.getElementById('answer');
+const voiceSelect=document.getElementById('voices');
+
+let step=0;
+let answers=[];
+let lastMessage="Olá! Eu sou o RESOLVA. Qual é o seu principal objetivo hoje?";
+let recognition=null;
+let voices=[];
+
+function loadVoices(){
+ if(!('speechSynthesis' in window))return;
+ voices=window.speechSynthesis.getVoices();
+ voiceSelect.innerHTML='';
+ let defaultOption=document.createElement('option');
+ defaultOption.value='';
+ defaultOption.textContent='Voz padrão';
+ voiceSelect.appendChild(defaultOption);
+ voices.filter(v=>v.lang.toLowerCase().startsWith('pt')).forEach((v,i)=>{
+  let option=document.createElement('option');
+  option.value=voices.indexOf(v);
+  option.textContent=v.name;
+  voiceSelect.appendChild(option);
+ });
+}
+if('speechSynthesis' in window){
+ loadVoices();
+ window.speechSynthesis.onvoiceschanged=loadVoices;
+}
+
+function speak(text){
+ lastMessage=text;
+ if(!('speechSynthesis' in window)){
+  statusText.textContent='ÁUDIO NÃO DISPONÍVEL NESTE NAVEGADOR';
+  return;
+ }
+ window.speechSynthesis.cancel();
+ let utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang='pt-BR';
+ let selected=voiceSelect.value;
+ if(selected!==''){
+  utterance.voice=voices[Number(selected)];
+ }else{
+  utterance.voice=voices.find(v=>v.lang.toLowerCase().startsWith('pt-br'))||voices.find(v=>v.lang.toLowerCase().startsWith('pt'))||null;
+ }
+ utterance.rate=1;
+ utterance.pitch=1;
+ utterance.onstart=()=>statusText.textContent='RESOLVA ESTÁ FALANDO';
+ utterance.onend=()=>statusText.textContent='PODE CONTINUAR';
+ window.speechSynthesis.speak(utterance);
+}
+
+function addMessage(text,type){
+ let div=document.createElement('div');
+ div.className='message '+type;
+ div.textContent=text;
+ messages.appendChild(div);
+ messages.scrollTop=messages.scrollHeight;
+}
+
+function respond(text){
+ if(!text.trim())return;
+ addMessage(text,'user');
+ answers.push(text.trim());
+ answer.value='';
+ step++;
+
+ if(step===1){
+  nextQuestion('Entendi! Agora quero conhecer sua experiência. Você está começando do zero, já tem conhecimentos básicos ou trabalha com alguma atividade digital?');
+ }else if(step===2){
+  nextQuestion('Legal! E quais habilidades você já possui ou gostaria de desenvolver? Pode me contar com suas próprias palavras.');
+ }else if(step===3){
+  nextQuestion('Entendi. Quanto tempo por dia você consegue dedicar para construir esse objetivo?');
+ }else if(step===4){
+  nextQuestion('Última pergunta: existe alguma meta de renda mensal que você gostaria de alcançar? Lembre-se de que não existe garantia de resultado.');
+ }else{
+  showPlan();
+ }
+}
+
+function nextQuestion(text){
+ addMessage(text,'bot');
+ speak(text);
+}
+
+function sendText(){
+ let text=answer.value.trim();
+ if(text)respond(text);
+}
+
+function listen(){
+ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SpeechRecognition){
+  statusText.textContent='RECONHECIMENTO DE VOZ NÃO SUPORTADO. USE A DIGITAÇÃO.';
+  return;
+ }
+ if(recognition){
+  recognition.stop();
+  recognition=null;
+  return;
+ }
+ recognition=new SpeechRecognition();
+ recognition.lang='pt-BR';
+ recognition.interimResults=false;
+ recognition.maxAlternatives=1;
+ recognition.onstart=()=>{
+  statusText.textContent='ESTOU OUVINDO VOCÊ...';
+  orb.classList.add('listening');
+  mic.textContent='⏹ PARAR';
+ };
+ recognition.onresult=(event)=>{
+  let text=event.results[0][0].transcript;
+  recognition=null;
+  stopListening();
+  respond(text);
+ };
+ recognition.onerror=(event)=>{
+  statusText.textContent='NÃO CONSEGUI OUVIR. TENTE NOVAMENTE OU DIGITE.';
+  recognition=null;
+  stopListening();
+ };
+ recognition.onend=()=>{
+  recognition=null;
+  stopListening();
+ };
+ recognition.start();
+}
+
+function stopListening(){
+ orb.classList.remove('listening');
+ mic.textContent='🎙 FALAR COM RESOLVA';
+ if(statusText.textContent==='ESTOU OUVINDO VOCÊ...')statusText.textContent='PODE CONTINUAR';
+}
+
+function repeatLast(){speak(lastMessage);}
+
+function showPlan(){
+ const plan=document.getElementById('plan');
+ plan.style.display='block';
+ plan.innerHTML='';
+ let title=document.createElement('h2');
+ title.textContent='Seu primeiro ponto de partida';
+ plan.appendChild(title);
+ const labels=['Seu objetivo','Sua experiência','Suas habilidades','Seu tempo disponível','Sua meta de renda'];
+ answers.forEach((value,i)=>{
+  let p=document.createElement('p');
+  let strong=document.createElement('strong');
+  strong.textContent=labels[i]+': ';
+  p.appendChild(strong);
+  p.appendChild(document.createTextNode(value));
+  plan.appendChild(p);
+ });
+ let info=document.createElement('p');
+ info.textContent='Com essas informações, podemos começar a organizar seus próximos passos. Esta é uma primeira demonstração; a integração com a inteligência artificial personalizada ainda será implementada.';
+ plan.appendChild(info);
+ let restart=document.createElement('button');
+ restart.className='secondary';
+ restart.textContent='COMEÇAR NOVA CONVERSA';
+ restart.onclick=()=>{
+  step=0;answers=[];plan.style.display='none';messages.innerHTML='';
+  let greeting='Olá novamente! Vamos começar do início. Qual é o seu principal objetivo hoje?';
+  addMessage(greeting,'bot');speak(greeting);
+ };
+ plan.appendChild(restart);
+ plan.scrollIntoView({behavior:'smooth',block:'nearest'});
+ let finalText='Obrigado por conversar comigo! Já temos um primeiro retrato dos seus objetivos. Vamos usar essas informações para começar a construir seu caminho.';
+ addMessage(finalText,'bot');
+ speak(finalText);
+}
+
 </script>
 </body>
 </html>
